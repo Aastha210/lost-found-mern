@@ -14,8 +14,7 @@ API.interceptors.request.use((req) => {
 
 export default function App() {
   const [page, setPage] = useState("login");
-  const [loginForm, setLoginForm] = useState({});
-const [registerForm, setRegisterForm] = useState({});
+  const [form, setForm] = useState({});
   const [items, setItems] = useState([]);
   const [search, setSearch] = useState("");
   const [editId, setEditId] = useState(null);
@@ -41,7 +40,6 @@ const [registerForm, setRegisterForm] = useState({});
       await API.post("/register", form);
       setError("");
       alert("Registered successfully");
-      setForm({});
       setPage("login");
     } catch (err) {
       setError(err.response?.data?.msg || "Registration failed");
