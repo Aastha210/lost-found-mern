@@ -40,6 +40,7 @@ export default function App() {
       await API.post("/register", form);
       setError("");
       alert("Registered successfully");
+      setForm({});
       setPage("login");
     } catch (err) {
       setError(err.response?.data?.msg || "Registration failed");
@@ -120,9 +121,9 @@ export default function App() {
         <div className="auth-box">
           <h2>Welcome Back</h2>
           <form onSubmit={login}>
-            <input placeholder="Email" required
+            <input placeholder="Email" required value={form.email || ""}
               onChange={(e) => setForm({ ...form, email: e.target.value })} />
-            <input type="password" placeholder="Password" required
+            <input type="password" placeholder="Password" required value={form.password || ""}
               onChange={(e) => setForm({ ...form, password: e.target.value })} />
             <button type="submit">Login</button>
           </form>
@@ -144,11 +145,11 @@ export default function App() {
         <div className="auth-box">
           <h2>Create Account</h2>
           <form onSubmit={register}>
-            <input placeholder="Name" required
+            <input placeholder="Name" required value={form.name || ""}
               onChange={(e) => setForm({ ...form, name: e.target.value })} />
-            <input placeholder="Email" required
+            <input placeholder="Email" required value={form.email || ""}
               onChange={(e) => setForm({ ...form, email: e.target.value })} />
-            <input type="password" placeholder="Password" required
+            <input type="password" placeholder="Password" required value={form.password || ""}
               onChange={(e) => setForm({ ...form, password: e.target.value })} />
             <button type="submit">Register</button>
           </form>
