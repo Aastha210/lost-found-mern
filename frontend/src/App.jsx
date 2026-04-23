@@ -77,6 +77,7 @@ export default function App() {
       }
 
       setForm({});
+      setEditId(null);
       fetchItems();
     } catch (err) {
       alert(err.response?.data?.msg || "Error saving item");
