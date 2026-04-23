@@ -53,13 +53,16 @@ export default function App() {
 
   /* ===== ITEMS ===== */
   const fetchItems = async () => {
-    try {
-      const res = await API.get("/items");
-      setItems(res.data);
-    } catch {
-      logout();
-    }
-  };
+  try {
+    const res = await API.get("/items");
+    setItems(res.data);
+  } catch (err) {
+    console.log("FETCH ERROR:", err.response?.data);
+
+    // ❌ DO NOT logout immediately
+    setError("Session expired. Please login again.");
+  }
+};
 
   const addOrUpdateItem = async (e) => {
     e.preventDefault();
